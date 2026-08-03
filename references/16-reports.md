@@ -29,7 +29,7 @@
 <!-- AUTO:BEGIN section=reports -->
 ## Отчёты и документы (reports)
 
-**Доступы Api-Key:** `finance-and-accounting`, `inventory-and-order-processing`, `inventory-and-order-processing:read-only`, `promotion`, `promotion:read-only`, `communication`, `offers-and-cards-management`, `offers-and-cards-management:read-only`, `pricing`, `pricing:read-only`
+**Доступы Api-Key:** `finance-and-accounting`, `inventory-and-order-processing`, `inventory-and-order-processing:read-only`, `promotion`, `promotion:read-only`, `communication`, `offers-and-cards-management`, `offers-and-cards-management:read-only`, `pricing`, `pricing:read-only`, `settings-management`, `supplies-management:read-only`
 
 | Метод | Путь | operationId | Что делает | Модели | Лимит |
 |---|---|---|---|---|---|
@@ -47,6 +47,7 @@
 | `POST` | `/v2/reports/goods-prices/generate` | `generateGoodsPricesReport` | Отчет «Цены» | FBY, FBS, Экспресс, DBS | — |
 | `POST` | `/v2/reports/goods-realization/generate` | `generateGoodsRealizationReport` | Отчет по реализации | FBY, FBS, Экспресс, DBS | — |
 | `POST` | `/v2/reports/goods-turnover/generate` | `generateGoodsTurnoverReport` | Отчет по оборачиваемости | FBY | — |
+| `GET` | `/v2/reports/info/{reportId}` | `getReportInfo` | Получение заданного отчета или документа | все | 100 запросов в минуту |
 | `POST` | `/v2/reports/jewelry-fiscal/generate` | `generateJewelryFiscalReport` | Отчет по заказам с ювелирными изделиями | FBY, FBS, Экспресс, DBS | — |
 | `POST` | `/v2/reports/key-indicators/generate` | `generateKeyIndicatorsReport` | Отчет по ключевым показателям | FBY, FBS, Экспресс, DBS | — |
 | `POST` | `/v2/reports/sales-geography/generate` | `generateSalesGeographyReport` | Отчет по географии продаж | FBY, FBS, Экспресс, DBS | — |
