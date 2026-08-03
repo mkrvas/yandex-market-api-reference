@@ -63,7 +63,7 @@
 
 | Метод | Путь | operationId | Что делает | Модели | Лимит |
 |---|---|---|---|---|---|
-| `POST` | `/v2/campaigns/{campaignId}/stats/orders` | `getOrdersStats` | Детальная информация по заказам | FBY, FBS, Экспресс, DBS | 1 запрос в час |
+| `POST` | `/v2/campaigns/{campaignId}/stats/orders` | `getOrdersStats` | Детальная информация по заказам | FBY, FBS, Экспресс, DBS | 10 000 запросов в час |
 
 Страница метода в доке: `https://yandex.ru/dev/market/partner-api/doc/ru/reference/orders-stats/<operationId>`
 <!-- AUTO:END -->

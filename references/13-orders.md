@@ -52,6 +52,7 @@ LaaS: заказ с внешней площадки создаётся чере�
 
 | Метод | Путь | operationId | Что делает | Модели | Лимит |
 |---|---|---|---|---|---|
+| `POST` | `/v1/businesses/{businessId}/orders` | `getBusinessOrders` | Информация о заказах в кабинете | все | 10 000 запросов в час |
 | `POST` | `/v1/campaigns/{campaignId}/orders/create` | `createOrder` | Создание заказа | LaaS | 10 000 запросов в час |
 | `POST` | `/v1/campaigns/{campaignId}/orders/update` | `updateOrder` | Изменение заказа | LaaS | 10 000 запросов в час |
 | `POST` | `/v1/campaigns/{campaignId}/orders/update-options` | `getOrderUpdateOptions` | Получение временных интервалов для изменения заказа | LaaS | 10 000 запросов в час |
@@ -64,7 +65,6 @@ LaaS: заказ с внешней площадки создаётся чере�
 | `POST` | `/v2/campaigns/{campaignId}/orders/{orderId}/identifiers/status` | `getOrderIdentifiersStatus` | Статусы проверки кодов маркировки | FBS, Экспресс, LaaS | 1 000 запросов в час |
 | `PUT` | `/v2/campaigns/{campaignId}/orders/{orderId}/items` | `updateOrderItems` | Удаление товаров из заказа или уменьшение их числа | DBS | 10 000 запросов в час |
 | `PUT` | `/v2/campaigns/{campaignId}/orders/{orderId}/status` | `updateOrderStatus` | Изменение статуса одного заказа | FBS, Экспресс, DBS, LaaS | 10 000 запросов в час |
-| `POST` | `/v1/businesses/{businessId}/orders` | `getBusinessOrders` | Информация о заказах в кабинете ⚠️ **deprecated** | все | 10 000 запросов в час |
 | `GET` | `/v2/campaigns/{campaignId}/orders` | `getOrders` | Информация о заказах в магазине ⚠️ **deprecated** | все | 10 000 запросов в час |
 | `GET` | `/v2/campaigns/{campaignId}/orders/{orderId}` | `getOrder` | Информация об одном заказе в магазине ⚠️ **deprecated** | все | 10 000 запросов в час |
 | `PUT` | `/v2/campaigns/{campaignId}/orders/{orderId}/delivery/shipments/{shipmentId}/boxes` | `setOrderShipmentBoxes` | Передача количества грузовых мест в заказе ⚠️ **deprecated** | DBS | 10 000 запросов в час |
