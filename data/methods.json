@@ -1,0 +1,3296 @@
+{
+ "source": {
+  "spec_repo": "yandex-market/yandex-market-partner-api",
+  "spec_branch": "main",
+  "spec_commit": "995b2f76fa5959d8ee8d4916bf477acd81336ede",
+  "spec_commit_date": "2026-07-30T07:02:31Z",
+  "servers": [
+   "https://api.partner.market.yandex.ru"
+  ]
+ },
+ "methods": [
+  {
+   "operationId": "getAuthTokenInfo",
+   "section": "auth",
+   "method": "POST",
+   "path": "/v2/auth/token",
+   "summary": "Получение информации о токене авторизации",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": "100 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "pricing",
+    "pricing:read-only",
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only",
+    "promotion",
+    "promotion:read-only",
+    "finance-and-accounting",
+    "communication",
+    "settings-management",
+    "supplies-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/auth/getAuthTokenInfo"
+  },
+  {
+   "operationId": "putBidsForBusiness",
+   "section": "bids",
+   "method": "PUT",
+   "path": "/v2/businesses/{businessId}/bids",
+   "summary": "Включение буста продаж и установка ставок",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "pricing",
+    "promotion"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/bids/putBidsForBusiness"
+  },
+  {
+   "operationId": "getBidsInfoForBusiness",
+   "section": "bids",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/bids/info",
+   "summary": "Информация об установленных ставках",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "pricing",
+    "pricing:read-only",
+    "promotion",
+    "promotion:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/bids/getBidsInfoForBusiness"
+  },
+  {
+   "operationId": "getBidsRecommendations",
+   "section": "bids",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/bids/recommendations",
+   "summary": "Рекомендованные ставки для заданных товаров",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "pricing",
+    "pricing:read-only",
+    "promotion",
+    "promotion:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/bids/getBidsRecommendations"
+  },
+  {
+   "operationId": "putBidsForCampaign",
+   "section": "bids",
+   "method": "PUT",
+   "path": "/v2/campaigns/{campaignId}/bids",
+   "summary": "Включение буста продаж и установка ставок для магазина",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "1 000 запросов в минуту",
+   "scopes": [
+    "pricing",
+    "promotion"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/api/bids/putBidsForCampaign"
+  },
+  {
+   "operationId": "generateOfferBarcodes",
+   "section": "business-offer-mappings",
+   "method": "POST",
+   "path": "/v1/businesses/{businessId}/offer-mappings/barcodes/generate",
+   "summary": "Генерация штрихкодов",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": null,
+   "scopes": [
+    "offers-and-cards-management"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/business-offer-mappings/generateOfferBarcodes"
+  },
+  {
+   "operationId": "getOfferMappings",
+   "section": "business-offer-mappings",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/offer-mappings",
+   "summary": "Информация о товарах в каталоге",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": null,
+   "scopes": [
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/business-offer-mappings/getOfferMappings"
+  },
+  {
+   "operationId": "addOffersToArchive",
+   "section": "business-offer-mappings",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/offer-mappings/archive",
+   "summary": "Добавление товаров в архив",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "offers-and-cards-management"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/business-offer-mappings/addOffersToArchive"
+  },
+  {
+   "operationId": "deleteOffers",
+   "section": "business-offer-mappings",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/offer-mappings/delete",
+   "summary": "Удаление товаров из каталога",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": null,
+   "scopes": [
+    "offers-and-cards-management"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/business-offer-mappings/deleteOffers"
+  },
+  {
+   "operationId": "deleteOffersFromArchive",
+   "section": "business-offer-mappings",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/offer-mappings/unarchive",
+   "summary": "Удаление товаров из архива",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "offers-and-cards-management"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/business-offer-mappings/deleteOffersFromArchive"
+  },
+  {
+   "operationId": "updateOfferMappings",
+   "section": "business-offer-mappings",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/offer-mappings/update",
+   "summary": "Добавление товаров в каталог и изменение информации о них",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": null,
+   "scopes": [
+    "offers-and-cards-management"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/business-offer-mappings/updateOfferMappings"
+  },
+  {
+   "operationId": "getBusinessSettings",
+   "section": "businesses",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/settings",
+   "summary": "Настройки кабинета",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": "100 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "pricing",
+    "pricing:read-only",
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only",
+    "promotion",
+    "promotion:read-only",
+    "finance-and-accounting",
+    "communication",
+    "settings-management",
+    "supplies-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/businesses/getBusinessSettings"
+  },
+  {
+   "operationId": "getCampaigns",
+   "section": "campaigns",
+   "method": "GET",
+   "path": "/v2/campaigns",
+   "summary": "Список магазинов пользователя",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": "1 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "pricing",
+    "pricing:read-only",
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only",
+    "promotion",
+    "promotion:read-only",
+    "finance-and-accounting",
+    "communication",
+    "settings-management",
+    "supplies-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/campaigns/getCampaigns"
+  },
+  {
+   "operationId": "getCampaign",
+   "section": "campaigns",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}",
+   "summary": "Информация о магазине",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": "5 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "pricing",
+    "pricing:read-only",
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only",
+    "promotion",
+    "promotion:read-only",
+    "finance-and-accounting",
+    "communication",
+    "settings-management",
+    "supplies-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/campaigns/getCampaign"
+  },
+  {
+   "operationId": "getCampaignSettings",
+   "section": "campaigns",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/settings",
+   "summary": "Настройки магазина",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": "1 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "pricing",
+    "pricing:read-only",
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only",
+    "promotion",
+    "promotion:read-only",
+    "finance-and-accounting",
+    "communication",
+    "settings-management",
+    "supplies-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/campaigns/getCampaignSettings"
+  },
+  {
+   "operationId": "getCategoriesMaxSaleQuantum",
+   "section": "categories",
+   "method": "POST",
+   "path": "/v2/categories/max-sale-quantum",
+   "summary": "Лимит на установку кванта продажи и минимального количества товаров в заказе",
+   "deprecated": true,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "5 000 запросов в час",
+   "scopes": [
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/categories/getCategoriesMaxSaleQuantum"
+  },
+  {
+   "operationId": "getCategoriesTree",
+   "section": "categories",
+   "method": "POST",
+   "path": "/v2/categories/tree",
+   "summary": "Дерево категорий",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": null,
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "pricing",
+    "pricing:read-only",
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only",
+    "promotion",
+    "promotion:read-only",
+    "finance-and-accounting",
+    "communication",
+    "settings-management",
+    "supplies-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/categories/getCategoriesTree"
+  },
+  {
+   "operationId": "getChat",
+   "section": "chats",
+   "method": "GET",
+   "path": "/v2/businesses/{businessId}/chat",
+   "summary": "Получение чата по идентификатору",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "1 000 запросов в час",
+   "scopes": [
+    "communication"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/chats/getChat"
+  },
+  {
+   "operationId": "getChats",
+   "section": "chats",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/chats",
+   "summary": "Получение доступных чатов",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "5 000 запросов в час",
+   "scopes": [
+    "communication"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/chats/getChats"
+  },
+  {
+   "operationId": "sendFileToChat",
+   "section": "chats",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/chats/file/send",
+   "summary": "Отправка файла в чат",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "1 000 запросов в час",
+   "scopes": [
+    "communication"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/chats/sendFileToChat"
+  },
+  {
+   "operationId": "getChatHistory",
+   "section": "chats",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/chats/history",
+   "summary": "Получение истории сообщений в чате",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "communication"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/chats/getChatHistory"
+  },
+  {
+   "operationId": "getChatMessage",
+   "section": "chats",
+   "method": "GET",
+   "path": "/v2/businesses/{businessId}/chats/message",
+   "summary": "Получение сообщения в чате",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "1 000 запросов в час",
+   "scopes": [
+    "communication"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/chats/getChatMessage"
+  },
+  {
+   "operationId": "sendMessageToChat",
+   "section": "chats",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/chats/message",
+   "summary": "Отправка сообщения в чат",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "1 000 запросов в час",
+   "scopes": [
+    "communication"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/chats/sendMessageToChat"
+  },
+  {
+   "operationId": "createChat",
+   "section": "chats",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/chats/new",
+   "summary": "Создание нового чата с покупателем",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "1 000 запросов в час",
+   "scopes": [
+    "communication"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/chats/createChat"
+  },
+  {
+   "operationId": "getOfferCardsContentStatus",
+   "section": "content",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/offer-cards",
+   "summary": "Получение информации о заполненности карточек магазина",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": null,
+   "scopes": [
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/content/getOfferCardsContentStatus"
+  },
+  {
+   "operationId": "updateOfferContent",
+   "section": "content",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/offer-cards/update",
+   "summary": "Редактирование категорийных характеристик товара",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": null,
+   "scopes": [
+    "offers-and-cards-management"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/content/updateOfferContent"
+  },
+  {
+   "operationId": "getCategoryContentParameters",
+   "section": "content",
+   "method": "POST",
+   "path": "/v2/category/{categoryId}/parameters",
+   "summary": "Списки характеристик товаров по категориям",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": "100 запросов в минуту",
+   "scopes": [
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/content/getCategoryContentParameters"
+  },
+  {
+   "operationId": "getDeliveryOptions",
+   "section": "delivery-options",
+   "method": "POST",
+   "path": "/v1/campaigns/{campaignId}/delivery-options",
+   "summary": "Получение доступных вариантов доставки заказов",
+   "deprecated": false,
+   "models": [
+    "laas"
+   ],
+   "limit": "1 000 запросов в минуту",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "pricing",
+    "pricing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/delivery-options/getDeliveryOptions"
+  },
+  {
+   "operationId": "getReturnDeliveryOptions",
+   "section": "delivery-options",
+   "method": "POST",
+   "path": "/v1/campaigns/{campaignId}/return-delivery-options",
+   "summary": "Получение подходящих для возврата пунктов выдачи",
+   "deprecated": false,
+   "models": [
+    "laas"
+   ],
+   "limit": "5 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "pricing",
+    "pricing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/delivery-options/getReturnDeliveryOptions"
+  },
+  {
+   "operationId": "getDeliveryServices",
+   "section": "delivery-services",
+   "method": "GET",
+   "path": "/v2/delivery/services",
+   "summary": "Справочник служб доставки",
+   "deprecated": false,
+   "models": [
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "5 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "pricing",
+    "pricing:read-only",
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only",
+    "promotion",
+    "promotion:read-only",
+    "finance-and-accounting",
+    "communication",
+    "settings-management",
+    "supplies-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/delivery-services/getDeliveryServices"
+  },
+  {
+   "operationId": "getGoodsFeedbacksUrbanads",
+   "section": "goods-feedback",
+   "method": "POST",
+   "path": "/v1/businesses/{businessId}/goods-feedback-advertiser",
+   "summary": "Получение отзывов о товарах для рекламодателей",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "communication"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/goods-feedback/getGoodsFeedbacksUrbanads"
+  },
+  {
+   "operationId": "getGoodsFeedbacks",
+   "section": "goods-feedback",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/goods-feedback",
+   "summary": "Получение отзывов о товарах продавца",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "communication"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/goods-feedback/getGoodsFeedbacks"
+  },
+  {
+   "operationId": "getGoodsFeedbackComments",
+   "section": "goods-feedback",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/goods-feedback/comments",
+   "summary": "Получение комментариев к отзыву",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "communication"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/goods-feedback/getGoodsFeedbackComments"
+  },
+  {
+   "operationId": "deleteGoodsFeedbackComment",
+   "section": "goods-feedback",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/goods-feedback/comments/delete",
+   "summary": "Удаление комментария к отзыву",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "1 000 запросов в час",
+   "scopes": [
+    "communication"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/goods-feedback/deleteGoodsFeedbackComment"
+  },
+  {
+   "operationId": "updateGoodsFeedbackComment",
+   "section": "goods-feedback",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/goods-feedback/comments/update",
+   "summary": "Добавление нового или изменение созданного комментария",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "1 000 запросов в час",
+   "scopes": [
+    "communication"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/goods-feedback/updateGoodsFeedbackComment"
+  },
+  {
+   "operationId": "skipGoodsFeedbacksReaction",
+   "section": "goods-feedback",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/goods-feedback/skip-reaction",
+   "summary": "Пропуск реакции на отзывы",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "communication"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/goods-feedback/skipGoodsFeedbacksReaction"
+  },
+  {
+   "operationId": "getGoodsQuestions",
+   "section": "goods-questions",
+   "method": "POST",
+   "path": "/v1/businesses/{businessId}/goods-questions",
+   "summary": "Получение вопросов о товарах продавца",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "communication"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/goods-questions/getGoodsQuestions"
+  },
+  {
+   "operationId": "getGoodsQuestionAnswers",
+   "section": "goods-questions",
+   "method": "POST",
+   "path": "/v1/businesses/{businessId}/goods-questions/answers",
+   "summary": "Получение ответов на вопрос",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "communication"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/goods-questions/getGoodsQuestionAnswers"
+  },
+  {
+   "operationId": "updateGoodsQuestionTextEntity",
+   "section": "goods-questions",
+   "method": "POST",
+   "path": "/v1/businesses/{businessId}/goods-questions/update",
+   "summary": "Создание, изменение и удаление ответа или комментария",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "communication"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/goods-questions/updateGoodsQuestionTextEntity"
+  },
+  {
+   "operationId": "getGoodsStats",
+   "section": "goods-stats",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/stats/skus",
+   "summary": "Отчет по товарам",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/goods-stats/getGoodsStats"
+  },
+  {
+   "operationId": "getHiddenOffers",
+   "section": "hidden-offers",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/hidden-offers",
+   "summary": "Информация о скрытых вами товарах",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/hidden-offers/getHiddenOffers"
+  },
+  {
+   "operationId": "addHiddenOffers",
+   "section": "hidden-offers",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/hidden-offers",
+   "summary": "Скрытие товаров и настройки скрытия",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "offers-and-cards-management"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/hidden-offers/addHiddenOffers"
+  },
+  {
+   "operationId": "deleteHiddenOffers",
+   "section": "hidden-offers",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/hidden-offers/delete",
+   "summary": "Возобновление показа товаров",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "offers-and-cards-management"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/hidden-offers/deleteHiddenOffers"
+  },
+  {
+   "operationId": "getLogisticPoints",
+   "section": "logistic-points",
+   "method": "POST",
+   "path": "/v1/businesses/{businessId}/logistics-points",
+   "summary": "Получение точек ПВЗ Маркета",
+   "deprecated": false,
+   "models": [
+    "laas"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "pricing",
+    "pricing:read-only",
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only",
+    "promotion",
+    "promotion:read-only",
+    "finance-and-accounting",
+    "communication",
+    "settings-management",
+    "supplies-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/logistic-points/getLogisticPoints"
+  },
+  {
+   "operationId": "getOfferRecommendations",
+   "section": "offers",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/offers/recommendations",
+   "summary": "Рекомендации Маркета, касающиеся цен",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "pricing",
+    "pricing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/offers/getOfferRecommendations"
+  },
+  {
+   "operationId": "getCampaignOffers",
+   "section": "offers",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/offers",
+   "summary": "Информация о товарах, которые размещены в заданном магазине",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": null,
+   "scopes": [
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/offers/getCampaignOffers"
+  },
+  {
+   "operationId": "deleteCampaignOffers",
+   "section": "offers",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/offers/delete",
+   "summary": "Удаление товаров из ассортимента магазина",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": null,
+   "scopes": [
+    "offers-and-cards-management"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/offers/deleteCampaignOffers"
+  },
+  {
+   "operationId": "updateCampaignOffers",
+   "section": "offers",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/offers/update",
+   "summary": "Изменение условий продажи товаров в магазине",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": null,
+   "scopes": [
+    "offers-and-cards-management"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/offers/updateCampaignOffers"
+  },
+  {
+   "operationId": "getOperations",
+   "section": "operations",
+   "method": "POST",
+   "path": "/v1/businesses/{businessId}/operations",
+   "summary": "Получение статусов операций",
+   "deprecated": false,
+   "models": [
+    "laas"
+   ],
+   "limit": "1 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "pricing",
+    "pricing:read-only",
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only",
+    "promotion",
+    "promotion:read-only",
+    "finance-and-accounting",
+    "communication",
+    "settings-management",
+    "supplies-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/operations/getOperations"
+  },
+  {
+   "operationId": "getOrderBusinessBuyerInfo",
+   "section": "order-business-information",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/business-buyer",
+   "summary": "Информация о покупателе — юридическом лице",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "3 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/order-business-information/getOrderBusinessBuyerInfo"
+  },
+  {
+   "operationId": "getOrderBusinessDocumentsInfo",
+   "section": "order-business-information",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/documents",
+   "summary": "Информация о документах",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "3 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/order-business-information/getOrderBusinessDocumentsInfo"
+  },
+  {
+   "operationId": "getOrderBuyerInfo",
+   "section": "order-delivery",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/buyer",
+   "summary": "Информация о покупателе — физическом лице",
+   "deprecated": false,
+   "models": [
+    "dbs"
+   ],
+   "limit": "3 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/order-delivery/getOrderBuyerInfo"
+  },
+  {
+   "operationId": "setOrderDeliveryDate",
+   "section": "order-delivery",
+   "method": "PUT",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/delivery/date",
+   "summary": "Изменение даты доставки заказа",
+   "deprecated": false,
+   "models": [
+    "dbs"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/order-delivery/setOrderDeliveryDate"
+  },
+  {
+   "operationId": "updateOrderStorageLimit",
+   "section": "order-delivery",
+   "method": "PUT",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/delivery/storage-limit",
+   "summary": "Продление срока хранения заказа",
+   "deprecated": false,
+   "models": [
+    "dbs"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/order-delivery/updateOrderStorageLimit"
+  },
+  {
+   "operationId": "setOrderDeliveryTrackCode",
+   "section": "order-delivery",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/delivery/track",
+   "summary": "Передача трек‑номера посылки",
+   "deprecated": false,
+   "models": [
+    "dbs"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/order-delivery/setOrderDeliveryTrackCode"
+  },
+  {
+   "operationId": "verifyOrderEac",
+   "section": "order-delivery",
+   "method": "PUT",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/verifyEac",
+   "summary": "Передача кода подтверждения",
+   "deprecated": false,
+   "models": [
+    "express"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/order-delivery/verifyOrderEac"
+  },
+  {
+   "operationId": "generateOrderLabels",
+   "section": "order-labels",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/delivery/labels",
+   "summary": "Готовые ярлыки‑наклейки на все коробки в одном заказе",
+   "deprecated": false,
+   "models": [
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/order-labels/generateOrderLabels"
+  },
+  {
+   "operationId": "getOrderLabelsData",
+   "section": "order-labels",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/delivery/labels/data",
+   "summary": "Данные для самостоятельного изготовления ярлыков",
+   "deprecated": false,
+   "models": [
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/order-labels/getOrderLabelsData"
+  },
+  {
+   "operationId": "generateOrderLabel",
+   "section": "order-labels",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/delivery/shipments/{shipmentId}/boxes/{boxId}/label",
+   "summary": "Готовый ярлык‑наклейка для коробки в заказе",
+   "deprecated": false,
+   "models": [
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/order-labels/generateOrderLabel"
+  },
+  {
+   "operationId": "getBusinessOrders",
+   "section": "orders",
+   "method": "POST",
+   "path": "/v1/businesses/{businessId}/orders",
+   "summary": "Информация о заказах в кабинете",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "finance-and-accounting"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/orders/getBusinessOrders"
+  },
+  {
+   "operationId": "createOrder",
+   "section": "orders",
+   "method": "POST",
+   "path": "/v1/campaigns/{campaignId}/orders/create",
+   "summary": "Создание заказа",
+   "deprecated": false,
+   "models": [
+    "laas"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/orders/createOrder"
+  },
+  {
+   "operationId": "updateOrder",
+   "section": "orders",
+   "method": "POST",
+   "path": "/v1/campaigns/{campaignId}/orders/update",
+   "summary": "Изменение заказа",
+   "deprecated": false,
+   "models": [
+    "laas"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/orders/updateOrder"
+  },
+  {
+   "operationId": "getOrderUpdateOptions",
+   "section": "orders",
+   "method": "POST",
+   "path": "/v1/campaigns/{campaignId}/orders/update-options",
+   "summary": "Получение временных интервалов для изменения заказа",
+   "deprecated": false,
+   "models": [
+    "laas"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/orders/getOrderUpdateOptions"
+  },
+  {
+   "operationId": "getOrders",
+   "section": "orders",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/orders",
+   "summary": "Информация о заказах в магазине",
+   "deprecated": true,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "finance-and-accounting",
+    "communication"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/orders/getOrders"
+  },
+  {
+   "operationId": "updateOrderStatuses",
+   "section": "orders",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/orders/status-update",
+   "summary": "Изменение статусов нескольких заказов",
+   "deprecated": false,
+   "models": [
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": "10 000 заказов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/orders/updateOrderStatuses"
+  },
+  {
+   "operationId": "getOrder",
+   "section": "orders",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}",
+   "summary": "Информация об одном заказе в магазине",
+   "deprecated": true,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "finance-and-accounting",
+    "communication"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/orders/getOrder"
+  },
+  {
+   "operationId": "setOrderBoxLayout",
+   "section": "orders",
+   "method": "PUT",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/boxes",
+   "summary": "Подготовка заказа",
+   "deprecated": false,
+   "models": [
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/orders/setOrderBoxLayout"
+  },
+  {
+   "operationId": "acceptOrderCancellation",
+   "section": "orders",
+   "method": "PUT",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/cancellation/accept",
+   "summary": "Отмена заказа покупателем",
+   "deprecated": false,
+   "models": [
+    "dbs"
+   ],
+   "limit": "500 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/orders/acceptOrderCancellation"
+  },
+  {
+   "operationId": "provideOrderDigitalCodes",
+   "section": "orders",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/deliverDigitalGoods",
+   "summary": "Передача ключей цифровых товаров",
+   "deprecated": false,
+   "models": [
+    "dbs"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/orders/provideOrderDigitalCodes"
+  },
+  {
+   "operationId": "setOrderShipmentBoxes",
+   "section": "orders",
+   "method": "PUT",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/delivery/shipments/{shipmentId}/boxes",
+   "summary": "Передача количества грузовых мест в заказе",
+   "deprecated": true,
+   "models": [
+    "dbs"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/orders/setOrderShipmentBoxes"
+  },
+  {
+   "operationId": "updateExternalOrderId",
+   "section": "orders",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/external-id",
+   "summary": "Передача внешнего идентификатора заказа",
+   "deprecated": false,
+   "models": [
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "1 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/orders/updateExternalOrderId"
+  },
+  {
+   "operationId": "provideOrderItemIdentifiers",
+   "section": "orders",
+   "method": "PUT",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/identifiers",
+   "summary": "Передача кодов маркировки единиц товара",
+   "deprecated": false,
+   "models": [
+    "dbs"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/orders/provideOrderItemIdentifiers"
+  },
+  {
+   "operationId": "getOrderIdentifiersStatus",
+   "section": "orders",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/identifiers/status",
+   "summary": "Статусы проверки кодов маркировки",
+   "deprecated": false,
+   "models": [
+    "fbs",
+    "express",
+    "laas"
+   ],
+   "limit": "1 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/orders/getOrderIdentifiersStatus"
+  },
+  {
+   "operationId": "updateOrderItems",
+   "section": "orders",
+   "method": "PUT",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/items",
+   "summary": "Удаление товаров из заказа или уменьшение их числа",
+   "deprecated": false,
+   "models": [
+    "dbs"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/orders/updateOrderItems"
+  },
+  {
+   "operationId": "updateOrderStatus",
+   "section": "orders",
+   "method": "PUT",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/status",
+   "summary": "Изменение статуса одного заказа",
+   "deprecated": false,
+   "models": [
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/orders/updateOrderStatus"
+  },
+  {
+   "operationId": "getOrdersStats",
+   "section": "orders-stats",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/stats/orders",
+   "summary": "Детальная информация по заказам",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/orders-stats/getOrdersStats"
+  },
+  {
+   "operationId": "deleteOutletLicenses",
+   "section": "outlet-licenses",
+   "method": "DELETE",
+   "path": "/v2/campaigns/{campaignId}/outlets/licenses",
+   "summary": "Удаление лицензий для точек продаж",
+   "deprecated": false,
+   "models": [
+    "dbs"
+   ],
+   "limit": "100 000 запросов в час",
+   "scopes": [
+    "settings-management"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/outlet-licenses/deleteOutletLicenses"
+  },
+  {
+   "operationId": "getOutletLicenses",
+   "section": "outlet-licenses",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/outlets/licenses",
+   "summary": "Информация о лицензиях для точек продаж",
+   "deprecated": false,
+   "models": [
+    "dbs"
+   ],
+   "limit": "100 000 запросов в час",
+   "scopes": [
+    "settings-management"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/outlet-licenses/getOutletLicenses"
+  },
+  {
+   "operationId": "updateOutletLicenses",
+   "section": "outlet-licenses",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/outlets/licenses",
+   "summary": "Создание и изменение лицензий для точек продаж",
+   "deprecated": false,
+   "models": [
+    "dbs"
+   ],
+   "limit": "100 000 запросов в час",
+   "scopes": [
+    "settings-management"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/outlet-licenses/updateOutletLicenses"
+  },
+  {
+   "operationId": "getOutlets",
+   "section": "outlets",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/outlets",
+   "summary": "Информация о нескольких точках продаж",
+   "deprecated": false,
+   "models": [
+    "dbs"
+   ],
+   "limit": "100 000 точек продаж в час",
+   "scopes": [
+    "settings-management"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/outlets/getOutlets"
+  },
+  {
+   "operationId": "createOutlet",
+   "section": "outlets",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/outlets",
+   "summary": "Создание точки продаж",
+   "deprecated": false,
+   "models": [
+    "dbs"
+   ],
+   "limit": null,
+   "scopes": [
+    "settings-management"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/outlets/createOutlet"
+  },
+  {
+   "operationId": "deleteOutlet",
+   "section": "outlets",
+   "method": "DELETE",
+   "path": "/v2/campaigns/{campaignId}/outlets/{outletId}",
+   "summary": "Удаление точки продаж",
+   "deprecated": false,
+   "models": [
+    "dbs"
+   ],
+   "limit": null,
+   "scopes": [
+    "settings-management"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/outlets/deleteOutlet"
+  },
+  {
+   "operationId": "getOutlet",
+   "section": "outlets",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/outlets/{outletId}",
+   "summary": "Информация об одной точке продаж",
+   "deprecated": false,
+   "models": [
+    "dbs"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "settings-management"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/outlets/getOutlet"
+  },
+  {
+   "operationId": "updateOutlet",
+   "section": "outlets",
+   "method": "PUT",
+   "path": "/v2/campaigns/{campaignId}/outlets/{outletId}",
+   "summary": "Изменение информации о точке продаж",
+   "deprecated": false,
+   "models": [
+    "dbs"
+   ],
+   "limit": null,
+   "scopes": [
+    "settings-management"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/outlets/updateOutlet"
+  },
+  {
+   "operationId": "getBusinessQuarantineOffers",
+   "section": "price-quarantine",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/price-quarantine",
+   "summary": "Список товаров, находящихся в карантине по цене в кабинете",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "pricing",
+    "pricing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/price-quarantine/getBusinessQuarantineOffers"
+  },
+  {
+   "operationId": "confirmBusinessPrices",
+   "section": "price-quarantine",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/price-quarantine/confirm",
+   "summary": "Удаление товара из карантина по цене в кабинете",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "pricing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/price-quarantine/confirmBusinessPrices"
+  },
+  {
+   "operationId": "getCampaignQuarantineOffers",
+   "section": "price-quarantine",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/price-quarantine",
+   "summary": "Список товаров, находящихся в карантине по цене в магазине",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "pricing",
+    "pricing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/price-quarantine/getCampaignQuarantineOffers"
+  },
+  {
+   "operationId": "confirmCampaignPrices",
+   "section": "price-quarantine",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/price-quarantine/confirm",
+   "summary": "Удаление товара из карантина по цене в магазине",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "pricing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/price-quarantine/confirmCampaignPrices"
+  },
+  {
+   "operationId": "getDefaultPrices",
+   "section": "prices",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/offer-prices",
+   "summary": "Просмотр цен на указанные товары во всех магазинах",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": null,
+   "scopes": [
+    "pricing",
+    "pricing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/prices/getDefaultPrices"
+  },
+  {
+   "operationId": "updateBusinessPrices",
+   "section": "prices",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/offer-prices/updates",
+   "summary": "Установка цен на товары для всех магазинов",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": "10 000 товаров в минуту",
+   "scopes": [
+    "pricing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/prices/updateBusinessPrices"
+  },
+  {
+   "operationId": "getPrices",
+   "section": "prices",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/offer-prices",
+   "summary": "Список цен",
+   "deprecated": true,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "150 000 товаров в минуту",
+   "scopes": [
+    "pricing",
+    "pricing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/prices/getPrices"
+  },
+  {
+   "operationId": "getPricesByOfferIds",
+   "section": "prices",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/offer-prices",
+   "summary": "Просмотр цен на указанные товары в конкретном магазине",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": null,
+   "scopes": [
+    "pricing",
+    "pricing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/prices/getPricesByOfferIds"
+  },
+  {
+   "operationId": "updatePrices",
+   "section": "prices",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/offer-prices/updates",
+   "summary": "Установка цен на товары в конкретном магазине",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": "10 000 товаров в минуту",
+   "scopes": [
+    "pricing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/prices/updatePrices"
+  },
+  {
+   "operationId": "getPromos",
+   "section": "promos",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/promos",
+   "summary": "Получение списка акций",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "1 000 запросов в час",
+   "scopes": [
+    "pricing",
+    "pricing:read-only",
+    "promotion",
+    "promotion:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/promos/getPromos"
+  },
+  {
+   "operationId": "getPromoOffers",
+   "section": "promos",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/promos/offers",
+   "summary": "Получение списка товаров, которые участвуют или могут участвовать в акции",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "5 000 запросов в час",
+   "scopes": [
+    "pricing",
+    "pricing:read-only",
+    "promotion",
+    "promotion:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/promos/getPromoOffers"
+  },
+  {
+   "operationId": "deletePromoOffers",
+   "section": "promos",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/promos/offers/delete",
+   "summary": "Удаление товаров из акции",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "5 000 запросов в час",
+   "scopes": [
+    "pricing",
+    "promotion"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/promos/deletePromoOffers"
+  },
+  {
+   "operationId": "updatePromoOffers",
+   "section": "promos",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/promos/offers/update",
+   "summary": "Добавление товаров в акцию или изменение их цен",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "5 000 запросов в час",
+   "scopes": [
+    "pricing",
+    "promotion"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/promos/updatePromoOffers"
+  },
+  {
+   "operationId": "getQualityRatings",
+   "section": "ratings",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/ratings/quality",
+   "summary": "Индекс качества магазинов",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "500 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "settings-management"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/ratings/getQualityRatings"
+  },
+  {
+   "operationId": "getQualityRatingDetails",
+   "section": "ratings",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/ratings/quality/details",
+   "summary": "Заказы, которые повлияли на индекс качества",
+   "deprecated": false,
+   "models": [
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "5 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "settings-management"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/ratings/getQualityRatingDetails"
+  },
+  {
+   "operationId": "searchRegionsByName",
+   "section": "regions",
+   "method": "GET",
+   "path": "/v2/regions",
+   "summary": "Поиск регионов по их имени",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": "50 000 регионов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "pricing",
+    "pricing:read-only",
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only",
+    "promotion",
+    "promotion:read-only",
+    "finance-and-accounting",
+    "communication",
+    "settings-management",
+    "supplies-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/regions/searchRegionsByName"
+  },
+  {
+   "operationId": "getRegionsCodes",
+   "section": "regions",
+   "method": "POST",
+   "path": "/v2/regions/countries",
+   "summary": "Список допустимых кодов стран",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": "100 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "pricing",
+    "pricing:read-only",
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only",
+    "promotion",
+    "promotion:read-only",
+    "finance-and-accounting",
+    "communication",
+    "settings-management",
+    "supplies-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/regions/getRegionsCodes"
+  },
+  {
+   "operationId": "searchRegionsById",
+   "section": "regions",
+   "method": "GET",
+   "path": "/v2/regions/{regionId}",
+   "summary": "Информация о регионе",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": "10 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "pricing",
+    "pricing:read-only",
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only",
+    "promotion",
+    "promotion:read-only",
+    "finance-and-accounting",
+    "communication",
+    "settings-management",
+    "supplies-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/regions/searchRegionsById"
+  },
+  {
+   "operationId": "searchRegionChildren",
+   "section": "regions",
+   "method": "GET",
+   "path": "/v2/regions/{regionId}/children",
+   "summary": "Информация о дочерних регионах",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": "1 000 дочерних регионов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "pricing",
+    "pricing:read-only",
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only",
+    "promotion",
+    "promotion:read-only",
+    "finance-and-accounting",
+    "communication",
+    "settings-management",
+    "supplies-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/regions/searchRegionChildren"
+  },
+  {
+   "operationId": "generateMarketingDetalizationReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v1/businesses/{businessId}/reports/marketing-detalization/generate",
+   "summary": "Отчет по счету маркетинга",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": null,
+   "scopes": [
+    "finance-and-accounting"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateMarketingDetalizationReport"
+  },
+  {
+   "operationId": "generateBarcodesReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v1/reports/documents/barcodes/generate",
+   "summary": "Получение файла со штрихкодами",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "laas"
+   ],
+   "limit": null,
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateBarcodesReport"
+  },
+  {
+   "operationId": "generateBannersStatisticsReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v2/reports/banners-statistics/generate",
+   "summary": "Отчет по охватному продвижению",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "promotion",
+    "promotion:read-only",
+    "finance-and-accounting"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateBannersStatisticsReport"
+  },
+  {
+   "operationId": "generateBoostConsolidatedReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v2/reports/boost-consolidated/generate",
+   "summary": "Отчет по бусту продаж",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "promotion",
+    "promotion:read-only",
+    "finance-and-accounting"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateBoostConsolidatedReport"
+  },
+  {
+   "operationId": "generateClosureDocumentsDetalizationReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v2/reports/closure-documents/detalization/generate",
+   "summary": "Отчет по схождению с закрывающими документами",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": null,
+   "scopes": [
+    "finance-and-accounting"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateClosureDocumentsDetalizationReport"
+  },
+  {
+   "operationId": "generateClosureDocumentsReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v2/reports/closure-documents/generate",
+   "summary": "Закрывающие документы",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": "1 000 запросов в час",
+   "scopes": [
+    "finance-and-accounting"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateClosureDocumentsReport"
+  },
+  {
+   "operationId": "generateCompetitorsPositionReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v2/reports/competitors-position/generate",
+   "summary": "Отчет «Конкурентная позиция»",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "promotion",
+    "promotion:read-only",
+    "finance-and-accounting"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateCompetitorsPositionReport"
+  },
+  {
+   "operationId": "generateMassOrderLabelsReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v2/reports/documents/labels/generate",
+   "summary": "Готовые ярлыки‑наклейки на все коробки в нескольких заказах",
+   "deprecated": false,
+   "models": [
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "1 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateMassOrderLabelsReport"
+  },
+  {
+   "operationId": "generateShipmentListDocumentReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v2/reports/documents/shipment-list/generate",
+   "summary": "Получение листа сборки",
+   "deprecated": false,
+   "models": [
+    "fbs"
+   ],
+   "limit": "200 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateShipmentListDocumentReport"
+  },
+  {
+   "operationId": "generateGoodsFeedbackReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v2/reports/goods-feedback/generate",
+   "summary": "Отчет по отзывам о товарах",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "communication"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateGoodsFeedbackReport"
+  },
+  {
+   "operationId": "generateGoodsMovementReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v2/reports/goods-movement/generate",
+   "summary": "Отчет по движению товаров",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "laas"
+   ],
+   "limit": null,
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateGoodsMovementReport"
+  },
+  {
+   "operationId": "generateGoodsPricesReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v2/reports/goods-prices/generate",
+   "summary": "Отчет «Цены»",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "pricing",
+    "pricing:read-only",
+    "promotion",
+    "promotion:read-only",
+    "finance-and-accounting"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateGoodsPricesReport"
+  },
+  {
+   "operationId": "generateGoodsRealizationReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v2/reports/goods-realization/generate",
+   "summary": "Отчет по реализации",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "finance-and-accounting"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateGoodsRealizationReport"
+  },
+  {
+   "operationId": "generateGoodsTurnoverReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v2/reports/goods-turnover/generate",
+   "summary": "Отчет по оборачиваемости",
+   "deprecated": false,
+   "models": [
+    "fby"
+   ],
+   "limit": null,
+   "scopes": [
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only",
+    "finance-and-accounting"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateGoodsTurnoverReport"
+  },
+  {
+   "operationId": "getReportInfo",
+   "section": "reports",
+   "method": "GET",
+   "path": "/v2/reports/info/{reportId}",
+   "summary": "Получение заданного отчета или документа",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": "100 запросов в минуту",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "pricing",
+    "pricing:read-only",
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only",
+    "promotion",
+    "promotion:read-only",
+    "finance-and-accounting",
+    "communication",
+    "settings-management",
+    "supplies-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/getReportInfo"
+  },
+  {
+   "operationId": "generateJewelryFiscalReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v2/reports/jewelry-fiscal/generate",
+   "summary": "Отчет по заказам с ювелирными изделиями",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "finance-and-accounting"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateJewelryFiscalReport"
+  },
+  {
+   "operationId": "generateKeyIndicatorsReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v2/reports/key-indicators/generate",
+   "summary": "Отчет по ключевым показателям",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "promotion",
+    "promotion:read-only",
+    "finance-and-accounting"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateKeyIndicatorsReport"
+  },
+  {
+   "operationId": "generateSalesGeographyReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v2/reports/sales-geography/generate",
+   "summary": "Отчет по географии продаж",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "finance-and-accounting"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateSalesGeographyReport"
+  },
+  {
+   "operationId": "generateShelfsStatisticsReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v2/reports/shelf-statistics/generate",
+   "summary": "Отчет по полкам",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "promotion",
+    "promotion:read-only",
+    "finance-and-accounting"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateShelfsStatisticsReport"
+  },
+  {
+   "operationId": "generateShowsBoostReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v2/reports/shows-boost/generate",
+   "summary": "Отчет по бусту показов",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "promotion",
+    "promotion:read-only",
+    "finance-and-accounting"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateShowsBoostReport"
+  },
+  {
+   "operationId": "generateShowsSalesReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v2/reports/shows-sales/generate",
+   "summary": "Отчет «Аналитика продаж»",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "finance-and-accounting"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateShowsSalesReport"
+  },
+  {
+   "operationId": "generateStocksOnWarehousesReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v2/reports/stocks-on-warehouses/generate",
+   "summary": "Отчет по остаткам на складах",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": null,
+   "scopes": [
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateStocksOnWarehousesReport"
+  },
+  {
+   "operationId": "generateUnitedMarketplaceServicesReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v2/reports/united-marketplace-services/generate",
+   "summary": "Отчет по стоимости услуг",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": null,
+   "scopes": [
+    "finance-and-accounting"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateUnitedMarketplaceServicesReport"
+  },
+  {
+   "operationId": "generateUnitedNettingReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v2/reports/united-netting/generate",
+   "summary": "Отчет по платежам",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "finance-and-accounting"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateUnitedNettingReport"
+  },
+  {
+   "operationId": "generateUnitedOrdersReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v2/reports/united-orders/generate",
+   "summary": "Отчет по заказам",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "promotion",
+    "promotion:read-only",
+    "finance-and-accounting"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateUnitedOrdersReport"
+  },
+  {
+   "operationId": "generateUnitedReturnsReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v2/reports/united-returns/generate",
+   "summary": "Отчет по невыкупам и возвратам",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": null,
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "finance-and-accounting"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateUnitedReturnsReport"
+  },
+  {
+   "operationId": "generateStocksReport",
+   "section": "reports",
+   "method": "POST",
+   "path": "/v3/businesses/{businessId}/reports/stocks/generate",
+   "summary": "Отчет по остаткам на складах партнера",
+   "deprecated": false,
+   "models": [
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": null,
+   "scopes": [
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/reports/generateStocksReport"
+  },
+  {
+   "operationId": "getReturnAvailableDecisions",
+   "section": "returns",
+   "method": "POST",
+   "path": "/v1/businesses/{businessId}/returns/decisions",
+   "summary": "Получение возможных решений по возврату",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "5 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/returns/getReturnAvailableDecisions"
+  },
+  {
+   "operationId": "cancelReturn",
+   "section": "returns",
+   "method": "POST",
+   "path": "/v1/campaigns/{campaignId}/returns/cancel",
+   "summary": "Отмена возврата",
+   "deprecated": false,
+   "models": [
+    "laas"
+   ],
+   "limit": "5 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/returns/cancelReturn"
+  },
+  {
+   "operationId": "createReturn",
+   "section": "returns",
+   "method": "POST",
+   "path": "/v1/campaigns/{campaignId}/returns/create",
+   "summary": "Создание возврата",
+   "deprecated": false,
+   "models": [
+    "laas"
+   ],
+   "limit": "5 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/returns/createReturn"
+  },
+  {
+   "operationId": "getReturn",
+   "section": "returns",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/returns/{returnId}",
+   "summary": "Информация о невыкупе или возврате",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": "7 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/returns/getReturn"
+  },
+  {
+   "operationId": "getReturnApplication",
+   "section": "returns",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/returns/{returnId}/application",
+   "summary": "Получение заявления на возврат",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "5 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/returns/getReturnApplication"
+  },
+  {
+   "operationId": "setReturnDecision",
+   "section": "returns",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/returns/{returnId}/decision",
+   "summary": "Принятие или изменение решения по возврату",
+   "deprecated": true,
+   "models": [
+    "dbs"
+   ],
+   "limit": "1 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/returns/setReturnDecision"
+  },
+  {
+   "operationId": "submitReturnDecision",
+   "section": "returns",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/returns/{returnId}/decision/submit",
+   "summary": "Передача решения по возврату",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "5 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/returns/submitReturnDecision"
+  },
+  {
+   "operationId": "getReturnPhoto",
+   "section": "returns",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/orders/{orderId}/returns/{returnId}/decision/{itemId}/image/{imageHash}",
+   "summary": "Получение фотографий товаров в возврате",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "5 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/returns/getReturnPhoto"
+  },
+  {
+   "operationId": "getReturns",
+   "section": "returns",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/returns",
+   "summary": "Список невыкупов и возвратов",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": "5 000 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/returns/getReturns"
+  },
+  {
+   "operationId": "searchShipments",
+   "section": "shipments",
+   "method": "PUT",
+   "path": "/v2/campaigns/{campaignId}/first-mile/shipments",
+   "summary": "Получение информации о нескольких отгрузках",
+   "deprecated": false,
+   "models": [
+    "fbs"
+   ],
+   "limit": "200 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/shipments/searchShipments"
+  },
+  {
+   "operationId": "getShipment",
+   "section": "shipments",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/first-mile/shipments/{shipmentId}",
+   "summary": "Получение информации об одной отгрузке",
+   "deprecated": false,
+   "models": [
+    "fbs"
+   ],
+   "limit": "200 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/shipments/getShipment"
+  },
+  {
+   "operationId": "downloadShipmentAct",
+   "section": "shipments",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/first-mile/shipments/{shipmentId}/act",
+   "summary": "Получение акта приема-передачи",
+   "deprecated": false,
+   "models": [
+    "fbs"
+   ],
+   "limit": "200 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/shipments/downloadShipmentAct"
+  },
+  {
+   "operationId": "confirmShipment",
+   "section": "shipments",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/first-mile/shipments/{shipmentId}/confirm",
+   "summary": "Подтверждение отгрузки",
+   "deprecated": false,
+   "models": [
+    "fbs"
+   ],
+   "limit": "200 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/shipments/confirmShipment"
+  },
+  {
+   "operationId": "downloadShipmentDiscrepancyAct",
+   "section": "shipments",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/first-mile/shipments/{shipmentId}/discrepancy-act",
+   "summary": "Получение акта расхождений",
+   "deprecated": false,
+   "models": [
+    "fbs"
+   ],
+   "limit": "200 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/shipments/downloadShipmentDiscrepancyAct"
+  },
+  {
+   "operationId": "downloadShipmentInboundAct",
+   "section": "shipments",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/first-mile/shipments/{shipmentId}/inbound-act",
+   "summary": "Получение фактического акта приема-передачи",
+   "deprecated": false,
+   "models": [
+    "fbs"
+   ],
+   "limit": "200 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/shipments/downloadShipmentInboundAct"
+  },
+  {
+   "operationId": "getShipmentOrdersInfo",
+   "section": "shipments",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/first-mile/shipments/{shipmentId}/orders/info",
+   "summary": "Получение информации о возможности печати ярлыков",
+   "deprecated": false,
+   "models": [
+    "fbs"
+   ],
+   "limit": "200 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/shipments/getShipmentOrdersInfo"
+  },
+  {
+   "operationId": "transferOrdersFromShipment",
+   "section": "shipments",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/first-mile/shipments/{shipmentId}/orders/transfer",
+   "summary": "Перенос заказов в следующую отгрузку",
+   "deprecated": false,
+   "models": [
+    "fbs"
+   ],
+   "limit": "200 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/shipments/transferOrdersFromShipment"
+  },
+  {
+   "operationId": "downloadShipmentPalletLabels",
+   "section": "shipments",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/first-mile/shipments/{shipmentId}/pallet/labels",
+   "summary": "Ярлыки для доверительной приемки",
+   "deprecated": false,
+   "models": [
+    "fbs"
+   ],
+   "limit": "200 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/shipments/downloadShipmentPalletLabels"
+  },
+  {
+   "operationId": "setShipmentPalletsCount",
+   "section": "shipments",
+   "method": "PUT",
+   "path": "/v2/campaigns/{campaignId}/first-mile/shipments/{shipmentId}/pallets",
+   "summary": "Передача количества упаковок для доверительной приемки",
+   "deprecated": false,
+   "models": [
+    "fbs"
+   ],
+   "limit": "200 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/shipments/setShipmentPalletsCount"
+  },
+  {
+   "operationId": "downloadShipmentTransportationWaybill",
+   "section": "shipments",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/first-mile/shipments/{shipmentId}/transportation-waybill",
+   "summary": "Получение транспортной накладной",
+   "deprecated": false,
+   "models": [
+    "fbs"
+   ],
+   "limit": "200 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/shipments/downloadShipmentTransportationWaybill"
+  },
+  {
+   "operationId": "downloadShipmentReceptionTransferAct",
+   "section": "shipments",
+   "method": "GET",
+   "path": "/v2/campaigns/{campaignId}/shipments/reception-transfer-act",
+   "summary": "Подтверждение ближайшей отгрузки и получение акта приема-передачи для нее",
+   "deprecated": false,
+   "models": [
+    "fbs"
+   ],
+   "limit": "200 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/shipments/downloadShipmentReceptionTransferAct"
+  },
+  {
+   "operationId": "getStocks",
+   "section": "stocks",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/offers/stocks",
+   "summary": "Информация об остатках и оборачиваемости",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express",
+    "laas"
+   ],
+   "limit": "100 000 товаров в минуту",
+   "scopes": [
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/stocks/getStocks"
+  },
+  {
+   "operationId": "updateStocks",
+   "section": "stocks",
+   "method": "PUT",
+   "path": "/v2/campaigns/{campaignId}/offers/stocks",
+   "summary": "Передача информации об остатках",
+   "deprecated": false,
+   "models": [
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "100 000 товаров в минуту",
+   "scopes": [
+    "offers-and-cards-management"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/stocks/updateStocks"
+  },
+  {
+   "operationId": "getStocksOnPartnerWarehouses",
+   "section": "stocks",
+   "method": "POST",
+   "path": "/v3/businesses/{businessId}/offers/stocks",
+   "summary": "Информация об остатках",
+   "deprecated": false,
+   "models": [
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "500 запросов в минуту",
+   "scopes": [
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/stocks/getStocksOnPartnerWarehouses"
+  },
+  {
+   "operationId": "updateStocksOnPartnerWarehouses",
+   "section": "stocks",
+   "method": "POST",
+   "path": "/v3/businesses/{businessId}/offers/stocks/update",
+   "summary": "Передача информации об остатках",
+   "deprecated": false,
+   "models": [
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "50 запросов в минуту",
+   "scopes": [
+    "offers-and-cards-management"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/stocks/updateStocksOnPartnerWarehouses"
+  },
+  {
+   "operationId": "getSupplyRequests",
+   "section": "supply-requests",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/supply-requests",
+   "summary": "Получение информации о заявках на поставку, вывоз и утилизацию",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "laas"
+   ],
+   "limit": "1 000 запросов в час",
+   "scopes": [
+    "supplies-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/supply-requests/getSupplyRequests"
+  },
+  {
+   "operationId": "getSupplyRequestDocuments",
+   "section": "supply-requests",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/supply-requests/documents",
+   "summary": "Получение документов по заявке на поставку, вывоз или утилизацию",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "laas"
+   ],
+   "limit": "1 000 запросов в час",
+   "scopes": [
+    "supplies-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/supply-requests/getSupplyRequestDocuments"
+  },
+  {
+   "operationId": "getSupplyRequestItems",
+   "section": "supply-requests",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/supply-requests/items",
+   "summary": "Получение товаров в заявке на поставку, вывоз или утилизацию",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "laas"
+   ],
+   "limit": "1 000 запросов в час",
+   "scopes": [
+    "supplies-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/supply-requests/getSupplyRequestItems"
+  },
+  {
+   "operationId": "calculateTariffs",
+   "section": "tariffs",
+   "method": "POST",
+   "path": "/v2/tariffs/calculate",
+   "summary": "Калькулятор стоимости услуг",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "100 запросов в минуту",
+   "scopes": [
+    "pricing",
+    "pricing:read-only",
+    "finance-and-accounting"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/tariffs/calculateTariffs"
+  },
+  {
+   "operationId": "getWarehouses",
+   "section": "warehouses",
+   "method": "GET",
+   "path": "/v2/businesses/{businessId}/warehouses",
+   "summary": "Список складов и групп складов",
+   "deprecated": true,
+   "models": [
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "100 запросов в минуту",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/warehouses/getWarehouses"
+  },
+  {
+   "operationId": "getPagedWarehouses",
+   "section": "warehouses",
+   "method": "POST",
+   "path": "/v2/businesses/{businessId}/warehouses",
+   "summary": "Список складов",
+   "deprecated": false,
+   "models": [
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "100 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/warehouses/getPagedWarehouses"
+  },
+  {
+   "operationId": "updateWarehouseStatus",
+   "section": "warehouses",
+   "method": "POST",
+   "path": "/v2/campaigns/{campaignId}/warehouse/status",
+   "summary": "Изменение статуса склада",
+   "deprecated": true,
+   "models": [
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "100 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/warehouses/updateWarehouseStatus"
+  },
+  {
+   "operationId": "getFulfillmentWarehouses",
+   "section": "warehouses",
+   "method": "GET",
+   "path": "/v2/warehouses",
+   "summary": "Идентификаторы фулфилмент-складов Маркета",
+   "deprecated": false,
+   "models": [
+    "fby",
+    "laas"
+   ],
+   "limit": "100 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only",
+    "pricing",
+    "pricing:read-only",
+    "offers-and-cards-management",
+    "offers-and-cards-management:read-only",
+    "promotion",
+    "promotion:read-only",
+    "finance-and-accounting",
+    "communication",
+    "settings-management",
+    "supplies-management:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/warehouses/getFulfillmentWarehouses"
+  },
+  {
+   "operationId": "updateWarehouseModelStatus",
+   "section": "warehouses",
+   "method": "POST",
+   "path": "/v3/businesses/{businessId}/warehouse/models/status",
+   "summary": "Включение/выключение модели работы склада",
+   "deprecated": false,
+   "models": [
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "100 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/warehouses/updateWarehouseModelStatus"
+  },
+  {
+   "operationId": "getPartnerWarehouses",
+   "section": "warehouses",
+   "method": "POST",
+   "path": "/v3/businesses/{businessId}/warehouses",
+   "summary": "Список складов",
+   "deprecated": false,
+   "models": [
+    "fbs",
+    "dbs",
+    "express"
+   ],
+   "limit": "100 запросов в час",
+   "scopes": [
+    "inventory-and-order-processing",
+    "inventory-and-order-processing:read-only"
+   ],
+   "doc_url": "https://yandex.ru/dev/market/partner-api/doc/ru/reference/warehouses/getPartnerWarehouses"
+  }
+ ]
+}

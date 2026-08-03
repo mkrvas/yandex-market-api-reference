@@ -1,0 +1,59 @@
+name: update-spec
+
+on:
+  schedule:
+    - cron: "40 3 * * *"   # ежедневно 03:40 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Установка зависимостей
+        run: pip install -q pyyaml pytest
+
+      - name: Тесты конвейера
+        run: python -m pytest tests -q
+
+      - name: Снимок спеки и страниц документации (all-or-nothing)
+        run: python scripts/fetch_spec.py --jobs 6
+
+      - name: Перегенерация автозон
+        run: python scripts/generate_tables.py
+
+      - name: Дифф и описание PR
+        id: drift
+        run: |
+          python scripts/check_drift.py > pr_body.md
+          if git diff --quiet -- data references; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      - name: Сводка в лог запуска
+        run: cat pr_body.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: PR с обновлением
+        if: steps.drift.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: auto/spec-update-${{ steps.drift.outputs.date }}
+          title: "Partner API обновился — ${{ steps.drift.outputs.date }}"
+          body-path: pr_body.md
+          commit-message: "auto: обновление снимка Partner API и таблиц методов"
+          add-paths: |
+            data/
+            references/
+          delete-branch: true

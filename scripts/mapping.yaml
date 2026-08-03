@@ -1,0 +1,84 @@
+# Единый конфиг конвейера автообновления.
+#
+# source        — откуда берётся OpenAPI-спецификация и страницы документации
+# section_title — человеческие заголовки функциональных разделов (тег в спеке → заголовок)
+# files         — какой reference-файл какие разделы содержит; на каждый раздел в файле
+#                 должна быть зона <!-- AUTO:BEGIN section=<тег> --> ... <!-- AUTO:END -->
+#
+# Раздел из спеки, не упомянутый ни в одном файле, — это ошибка генератора:
+# у Яндекса появилось новое семейство методов, его надо разложить руками.
+
+source:
+  spec_repo: yandex-market/yandex-market-partner-api
+  spec_branch: main
+  spec_zip: https://codeload.github.com/yandex-market/yandex-market-partner-api/zip/refs/heads/{branch}
+  spec_commits_api: https://api.github.com/repos/{repo}/commits/{branch}
+  # Страница метода: сначала /reference/, при 404 — /api/ (у части методов страницы
+  # опубликованы только там, например putBidsForCampaign).
+  doc_page: https://yandex.ru/dev/market/partner-api/doc/ru/reference/{section}/{operation_id}.md
+  doc_page_fallback: https://yandex.ru/dev/market/partner-api/doc/ru/api/{section}/{operation_id}.md
+  doc_page_html: https://yandex.ru/dev/market/partner-api/doc/ru/reference/{section}/{operation_id}
+
+section_title:
+  business-offer-mappings: Товары в каталоге кабинета (offer-mappings)
+  content: Карточки и категорийные характеристики (content)
+  offers: Товары в конкретном магазине (offers)
+  hidden-offers: Скрытие товаров (hidden-offers)
+  categories: Категории Маркета (categories)
+  prices: Цены (prices)
+  price-quarantine: Карантин по цене (price-quarantine)
+  tariffs: Тарифы (tariffs)
+  stocks: Остатки (stocks)
+  warehouses: Склады (warehouses)
+  supply-requests: Заявки на поставку, вывоз, утилизацию (supply-requests)
+  orders: Заказы (orders)
+  order-delivery: Доставка заказа (order-delivery)
+  order-labels: Ярлыки-наклейки (order-labels)
+  order-business-information: Покупатели (order-business-information)
+  delivery-options: Варианты доставки (delivery-options, LaaS)
+  delivery-services: Службы доставки (delivery-services)
+  shipments: Отгрузки, первая миля (shipments, FBS)
+  returns: Невыкупы и возвраты (returns)
+  reports: Отчёты и документы (reports)
+  bids: Ставки и буст продаж (bids)
+  promos: Акции (promos)
+  goods-feedback: Отзывы о товарах (goods-feedback)
+  goods-questions: Вопросы о товарах (goods-questions)
+  chats: Чаты с покупателями (chats)
+  ratings: Индекс качества (ratings)
+  orders-stats: Детальная статистика по заказам (orders-stats)
+  goods-stats: Отчёт по товарам (goods-stats)
+  auth: Токен (auth)
+  businesses: Кабинет (businesses)
+  campaigns: Магазины (campaigns)
+  regions: Регионы (regions)
+  outlets: Точки продаж (outlets)
+  outlet-licenses: Лицензии точек продаж (outlet-licenses)
+  logistic-points: Пункты выдачи Маркета (logistic-points)
+  operations: Статусы асинхронных операций (operations)
+
+files:
+  - path: references/10-products.md
+    sections: [business-offer-mappings, content, offers, hidden-offers, categories]
+  - path: references/11-prices.md
+    sections: [prices, price-quarantine, tariffs]
+  - path: references/12-stocks-warehouses.md
+    sections: [stocks, warehouses, supply-requests]
+  - path: references/13-orders.md
+    sections: [orders, order-delivery, order-labels, order-business-information,
+                delivery-options, delivery-services]
+  - path: references/14-shipments.md
+    sections: [shipments]
+  - path: references/15-returns.md
+    sections: [returns]
+  - path: references/16-reports.md
+    sections: [reports]
+  - path: references/17-promotion.md
+    sections: [bids, promos]
+  - path: references/18-communication.md
+    sections: [goods-feedback, goods-questions, chats, ratings]
+  - path: references/19-stats.md
+    sections: [orders-stats, goods-stats]
+  - path: references/20-common.md
+    sections: [auth, businesses, campaigns, regions, outlets, outlet-licenses,
+                logistic-points, operations]
