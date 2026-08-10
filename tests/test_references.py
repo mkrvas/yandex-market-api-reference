@@ -23,6 +23,11 @@ PATH_RE = re.compile(r"/v[123]/[A-Za-z0-9{}/_\-\.]+")
 TABLE_OP_RE = re.compile(r"^\| `(?:GET|POST|PUT|DELETE|PATCH)` \| `[^`]+` \| `([^`]+)` \|", re.M)
 LOCAL_LINK_RE = re.compile(r"\]\((?!https?:)([^)#]+)")
 
+SKILL_NAME = "ym-api"
+FRONTMATTER_RE = re.compile(r"^---\n(.*?)\n---\n", re.S)
+INSTALL_PATH_RE = re.compile(r"~/\.claude/skills/([A-Za-z0-9._-]+)")
+DOCS_AND_SCRIPTS = [ROOT / "README.md", *ALL_MD, *sorted((ROOT / "scripts").glob("*.py"))]
+
 
 def test_snapshot_not_empty():
     assert len(METHODS) > 100, "снимок подозрительно мал — сначала fetch_spec.py"
@@ -62,14 +67,28 @@ def test_local_links_resolve(path):
 
 
 def test_skill_frontmatter():
-    text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
-    match = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+    match = FRONTMATTER_RE.match((ROOT / "SKILL.md").read_text(encoding="utf-8"))
     assert match, "нет YAML-фронтматтера"
     assert len(match.group(1)) <= 1024, "фронтматтер длиннее 1024 символов"
     meta = yaml.safe_load(match.group(1))
-    assert meta["name"] == "ym-api" == ROOT.name
+    assert meta["name"] == SKILL_NAME
     assert re.fullmatch(r"[a-z0-9-]+", meta["name"])
     assert meta["description"].strip()
+
+
+def test_install_path_matches_skill_name():
+    """Каталог скилла обязан называться так же, как name во фронтматтере.
+
+    Сверяем не имя каталога с тестами: в CI дерево лежит в каталоге по имени
+    репозитория, и такая проверка не могла бы пройти никогда. Имя будущего
+    каталога скилла задаёт путь установки в документации — его и сверяем.
+    """
+    found = {(p.name, target)
+             for p in DOCS_AND_SCRIPTS
+             for target in INSTALL_PATH_RE.findall(p.read_text(encoding="utf-8"))}
+    assert found, "путь установки скилла нигде не задокументирован"
+    wrong = sorted(item for item in found if item[1] != SKILL_NAME)
+    assert not wrong, "путь установки разошёлся с name скилла: %s" % wrong
 
 
 def test_mapping_covers_all_sections():
