@@ -2,8 +2,8 @@
  "source": {
   "spec_repo": "yandex-market/yandex-market-partner-api",
   "spec_branch": "main",
-  "spec_commit": "995b2f76fa5959d8ee8d4916bf477acd81336ede",
-  "spec_commit_date": "2026-07-30T07:02:31Z",
+  "spec_commit": "6be0108668e6b2426649aca0d08854add73fff7b",
+  "spec_commit_date": "2026-08-20T13:17:36Z",
   "servers": [
    "https://api.partner.market.yandex.ru"
   ]
